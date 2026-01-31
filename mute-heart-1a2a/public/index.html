@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Aggregator</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Header -->
+    <header class="header">
+      <h1>Feedback Aggregator</h1>
+      <div class="controls">
+        <select id="period-select" class="period-select">
+          <option value="week">Past Week</option>
+          <option value="month">Past Month</option>
+          <option value="quarter">Past 3 Months</option>
+        </select>
+        <button id="refresh-btn" class="btn-secondary">Refresh</button>
+      </div>
+    </header>
+
+    <!-- Stats Cards Row -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="total-feedback">--</div>
+        <div class="stat-label">Total Feedback</div>
+        <div class="stat-change" id="volume-change"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="avg-sentiment">--</div>
+        <div class="stat-label">Avg Sentiment</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="positive-percent">--</div>
+        <div class="stat-label">% Positive</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="avg-urgency">--</div>
+        <div class="stat-label">Avg Urgency</div>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h3>Sentiment Trend</h3>
+        <div class="chart-container">
+          <canvas id="sentiment-chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Feedback by Source</h3>
+        <div class="chart-container">
+          <canvas id="source-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Insights Section -->
+    <section class="insights-section">
+      <div class="section-header">
+        <h2>AI Insights</h2>
+        <button id="generate-insights-btn" class="btn-primary">Generate New Insights</button>
+      </div>
+      <div id="insights-container">
+        <div class="loading">Loading insights...</div>
+      </div>
+    </section>
+
+    <!-- Recent Feedback Table -->
+    <section class="feedback-section">
+      <div class="section-header">
+        <h2>Recent Feedback</h2>
+        <div class="filters">
+          <select id="source-filter" class="filter-select">
+            <option value="">All Sources</option>
+            <option value="discord">Discord</option>
+            <option value="github">GitHub</option>
+            <option value="twitter">Twitter</option>
+            <option value="support">Support</option>
+            <option value="email">Email</option>
+            <option value="forum">Forum</option>
+          </select>
+          <select id="sentiment-filter" class="filter-select">
+            <option value="">All Sentiment</option>
+            <option value="positive">Positive</option>
+            <option value="neutral">Neutral</option>
+            <option value="negative">Negative</option>
+          </select>
+        </div>
+      </div>
+      <div id="feedback-table-container">
+        <table class="feedback-table">
+          <thead>
+            <tr>
+              <th>Source</th>
+              <th>Feedback</th>
+              <th>Sentiment</th>
+              <th>Urgency</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="feedback-tbody">
+            <tr>
+              <td colspan="5" class="loading-row">Loading feedback...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built with <strong>Cloudflare Workers</strong>, <strong>D1 Database</strong>, <strong>Workers AI</strong> & <strong>Workflows</strong></p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

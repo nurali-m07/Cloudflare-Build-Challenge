@@ -1,0 +1,37 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "mute-heart-1a2a",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-01-28",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": "./public"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "build-challenge",
+			"database_id": "1b236bf7-65e2-4b41-9e11-5e458ff358d3"
+		}
+	],
+	"ai": {
+		"binding": "AI"
+	},
+	"workflows": [
+		{
+			"name": "process-feedback-workflow",
+			"binding": "PROCESS_FEEDBACK_WORKFLOW",
+			"class_name": "ProcessFeedbackWorkflow"
+		},
+		{
+			"name": "generate-insights-workflow",
+			"binding": "GENERATE_INSIGHTS_WORKFLOW",
+			"class_name": "GenerateInsightsWorkflow"
+		}
+	]
+}
