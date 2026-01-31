@@ -668,12 +668,23 @@ body {
 }
 
 .footer p {
-  margin: 0;
+  margin: 0.25rem 0;
 }
 
 .footer strong {
   color: var(--color-text);
   font-weight: 600;
+}
+
+.footer a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
 }
 
 /* Responsive Design */
