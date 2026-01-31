@@ -19,6 +19,7 @@
           <option value="quarter">Past 3 Months</option>
         </select>
         <button id="refresh-btn" class="btn-secondary">Refresh</button>
+        <button id="add-feedback-btn" class="btn-primary">+ Add Feedback</button>
       </div>
     </header>
 
@@ -118,6 +119,39 @@
       <p>Built with <strong>Cloudflare Workers</strong>, <strong>D1 Database</strong>, <strong>Workers AI</strong> & <strong>Workflows</strong></p>
       <p><a href="https://github.com/nurali-m07/Cloudflare-Build-Challenge" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
     </footer>
+  </div>
+
+  <!-- Add Feedback Modal -->
+  <div id="feedback-modal" class="modal-overlay" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Test Feedback</h3>
+        <button id="modal-close-btn" class="modal-close">&times;</button>
+      </div>
+      <form id="feedback-form">
+        <div class="form-group">
+          <label for="feedback-source">Source</label>
+          <select id="feedback-source" class="form-select" required>
+            <option value="">Select a source...</option>
+            <option value="discord">Discord</option>
+            <option value="github">GitHub</option>
+            <option value="twitter">Twitter</option>
+            <option value="support">Support</option>
+            <option value="email">Email</option>
+            <option value="forum">Forum</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="feedback-content">Feedback Content</label>
+          <textarea id="feedback-content" class="form-textarea" rows="5" placeholder="Enter feedback text..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Submit Feedback</button>
+        </div>
+      </form>
+      <div id="form-status" class="form-status" style="display: none;"></div>
+    </div>
   </div>
 
   <script src="/app.js"></script>

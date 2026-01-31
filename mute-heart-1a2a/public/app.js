@@ -47,6 +47,30 @@ function setupEventListeners() {
     currentPage = 1; // Reset to first page
     loadFeedback();
   });
+
+  // Add Feedback Modal
+  document.getElementById('add-feedback-btn').addEventListener('click', () => {
+    openFeedbackModal();
+  });
+
+  document.getElementById('modal-close-btn').addEventListener('click', () => {
+    closeFeedbackModal();
+  });
+
+  document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+    closeFeedbackModal();
+  });
+
+  document.getElementById('feedback-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'feedback-modal') {
+      closeFeedbackModal();
+    }
+  });
+
+  document.getElementById('feedback-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitFeedback();
+  });
 }
 
 async function loadDashboard() {
@@ -512,4 +536,73 @@ function formatChartDate(dateString) {
 function showError(message) {
   // You can implement a toast notification or modal here
   console.error(message);
+}
+
+// Feedback Modal Functions
+
+function openFeedbackModal() {
+  const modal = document.getElementById('feedback-modal');
+  const form = document.getElementById('feedback-form');
+  const status = document.getElementById('form-status');
+
+  form.reset();
+  status.style.display = 'none';
+  modal.style.display = 'flex';
+}
+
+function closeFeedbackModal() {
+  const modal = document.getElementById('feedback-modal');
+  modal.style.display = 'none';
+}
+
+async function submitFeedback() {
+  const source = document.getElementById('feedback-source').value;
+  const content = document.getElementById('feedback-content').value;
+  const status = document.getElementById('form-status');
+  const form = document.getElementById('feedback-form');
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  if (!source || !content.trim()) {
+    status.textContent = 'Please fill in all fields.';
+    status.className = 'form-status error';
+    status.style.display = 'block';
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+  status.textContent = 'Processing feedback with AI...';
+  status.className = 'form-status processing';
+  status.style.display = 'block';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/feedback`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ source, content })
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error || 'Failed to submit feedback');
+    }
+
+    const result = await res.json();
+
+    status.textContent = `Feedback submitted! Processing in background (ID: ${result.feedback_id?.slice(0, 8)}...)`;
+    status.className = 'form-status success';
+
+    // Wait a moment, then close and refresh
+    setTimeout(() => {
+      closeFeedbackModal();
+      loadDashboard();
+    }, 1500);
+
+  } catch (error) {
+    console.error('Error submitting feedback:', error);
+    status.textContent = `Error: ${error.message}`;
+    status.className = 'form-status error';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Feedback';
+  }
 }
